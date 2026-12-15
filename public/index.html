@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Rapikan PDF Pro — Batch &amp; 1 Kelas (100% Ori Persis)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">PDF</div>
+        <div>
+          <h1>Bot Rapikan PDF Pro</h1>
+          <p>Otomasi Rapikan Halaman e-Rapor (Batch Banyak File &amp; 1 File 1 Kelas) — 100% Isi &amp; Font Ori Persis</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnOpenOutputFolder" class="btn btn-ghost" title="Buka folder HASIL_RAPI di Windows Explorer">
+          📂 Buka Folder HASIL_RAPI
+        </button>
+      </div>
+    </header>
+
+    <nav class="mode-tabs">
+      <button id="tabFixMode" class="mode-tab active" type="button">
+        ✨ Rapikan PDF (Batch / 1 Kelas)
+      </button>
+      <button id="tabPrintMode" class="mode-tab" type="button">
+        🖨️ Print Massal Langsung (Banyak File 1 Klik)
+      </button>
+    </nav>
+
+    <main id="fixModeView" class="main-grid">
+      <!-- LANGKAH 1 (WAJIB): FILE CONTOH / PEDOMAN -->
+      <section id="step1Card" class="card step-card step-active">
+        <div class="step-header">
+          <div class="step-title-group">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Masukkan File Contoh / Pedoman <span class="req-tag">WAJIB</span></h2>
+              <p class="muted">Upload 1 file PDF rapor yang sudah rapi sebagai acuan jumlah halaman, margin, dan ukuran kertas.</p>
+            </div>
+          </div>
+          <span id="refStatusBadge" class="badge badge-warn">⚠️ Belum Ada Pedoman</span>
+        </div>
+
+        <input type="file" id="inputRefFile" accept="application/pdf,.pdf" hidden />
+
+        <!-- Dropzone Pedoman (Tampil sebelum file contoh dimasukkan) -->
+        <div id="refDropZone" class="dropzone dropzone-compact">
+          <div class="dropzone-icon">📄</div>
+          <h3>Tarik &amp; Lepas File Contoh Pedoman di Sini</h3>
+          <p>Contoh: <code>01_Rapor_AISYA WILFA YASHARO.pdf</code> (file yang jumlah halamannya sudah rapi).</p>
+          <button id="btnPickRef" type="button" class="btn btn-primary">
+            📄 Pilih File Contoh Pedoman (.PDF)
+          </button>
+        </div>
+
+        <!-- Panel Pedoman Aktif (Tampil setelah file contoh berhasil dibaca) -->
+        <div id="refActivePanel" class="pedoman-active-box hidden">
+          <div class="pedoman-details">
+            <div class="pedoman-file-row">
+              <span class="badge badge-compacted">✓ PEDOMAN AKTIF</span>
+              <strong id="pedomanFileName">-</strong>
+            </div>
+            <div class="pedoman-meta-row">
+              <span>🎯 Target: <strong id="pedomanTargetPages">2</strong> Halaman / Siswa</span>
+              <span>📐 Kertas: <strong id="pedomanPaperSize">A4 (210 × 297 mm)</strong></span>
+              <span>👤 Contoh Siswa: <strong id="pedomanStudentName">-</strong></span>
+            </div>
+          </div>
+          <div class="pedoman-controls">
+            <label class="target-input-wrap" title="Target jumlah halaman per siswa">
+              <span>Target Hal:</span>
+              <input type="number" id="inputTargetPages" min="1" max="10" value="2" />
+            </label>
+            <button id="btnChangeRef" type="button" class="btn btn-sm btn-outline">
+              🔄 Ganti Pedoman
+            </button>
+            <button id="btnRemoveRef" type="button" class="btn btn-sm btn-ghost" title="Hapus pedoman aktif">
+              ✕ Hapus
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LANGKAH 2: UPLOAD FILE PDF YANG MAU DIRAPIKAN -->
+      <section id="step2Card" class="card step-card step-locked">
+        <div class="step-header">
+          <div class="step-title-group">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Masukkan File PDF yang Mau Dirapikan</h2>
+              <p class="muted">Mendukung <strong>Batch puluhan file siswa sekaligus</strong> maupun <strong>1 File PDF gabungan 1 Kelas</strong>.</p>
+            </div>
+          </div>
+          <span id="step2StatusBadge" class="badge badge-locked">🔒 Masukkan Pedoman di Langkah 1 Dulu</span>
+        </div>
+
+        <div id="step2LockNotice" class="lock-notice">
+          🔒 Langkah 2 otomatis terbuka setelah kamu memasukkan <strong>File Contoh / Pedoman</strong> di Langkah 1 di atas.
+        </div>
+
+        <!-- Dropzone Batch -->
+        <div id="dropZone" class="dropzone dropzone-disabled">
+          <input type="file" id="inputPdfFiles" accept="application/pdf,.pdf" multiple hidden />
+          <input type="file" id="inputPdfFolder" webkitdirectory directory multiple hidden />
+          <div class="dropzone-icon">⚡</div>
+          <h3>Tarik &amp; Lepas Semua File PDF di Sini</h3>
+          <p>
+            Bisa banyak file PDF (1 file = 1 siswa) atau 1 file PDF isi 1 kelas penuh — nama siswa &amp; halaman otomatis terdeteksi.
+          </p>
+          <div class="dropzone-buttons">
+            <button id="btnPickFiles" type="button" class="btn btn-primary" disabled>
+              ➕ Pilih Banyak File PDF
+            </button>
+            <button id="btnPickFolder" type="button" class="btn btn-outline" disabled>
+              📁 Pilih 1 Folder Kelas
+            </button>
+          </div>
+        </div>
+
+        <!-- Antrean File Sebelum Diproses -->
+        <div id="queuePanel" class="queue-panel hidden">
+          <div class="queue-header">
+            <div>
+              <strong id="queueCountText">0 file dipilih</strong>
+              <span class="muted"> — siap dirapikan mengikuti pedoman aktif</span>
+            </div>
+            <div class="queue-actions">
+              <button id="btnClearQueue" class="btn btn-sm btn-ghost">Bersihkan</button>
+              <button id="btnProcessNow" class="btn btn-success btn-lg">
+                🚀 Rapikan Semua Sekarang
+              </button>
+            </div>
+          </div>
+          <div id="queueList" class="queue-chips"></div>
+        </div>
+      </section>
+
+      <!-- Loading Indicator -->
+      <section id="loadingPanel" class="card loading-panel hidden">
+        <div class="spinner"></div>
+        <h3 id="loadingTitle">Sedang merapikan halaman PDF secara presisi...</h3>
+        <p class="muted">Menyusun ulang tata letak vektor asli tanpa mengubah 1 huruf pun.</p>
+      </section>
+
+      <!-- Hasil Batch -->
+      <section id="resultSection" class="card result-section hidden">
+        <div class="result-header">
+          <div>
+            <h2>✅ Hasil Perapian PDF Selesai!</h2>
+            <p id="resultSubtext" class="muted"></p>
+          </div>
+          <div class="download-toolbar">
+            <button id="btnPrintBatchResult" class="btn btn-indigo" type="button">
+              🖨️ Print Massal Sekarang
+            </button>
+            <button id="btnSaveToFolder" class="btn btn-success">
+              💾 Simpan ke HASIL_RAPI
+            </button>
+            <a id="btnDownloadZipFiles" class="btn btn-primary" href="#">
+              📦 Download (.ZIP)
+            </a>
+            <a id="btnDownloadZipStudents" class="btn btn-outline hidden" href="#">
+              👥 Pecah Per Siswa (.ZIP)
+            </a>
+            <a id="btnDownloadMergedClass" class="btn btn-outline" href="#">
+              📄 Download Gabungan (.PDF)
+            </a>
+          </div>
+        </div>
+
+        <div id="saveNotice" class="save-notice hidden"></div>
+
+        <!-- Kartu Statistik -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total Siswa Terdeteksi</span>
+            <strong id="statStudents" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card stat-highlight">
+            <span class="stat-label">Siswa Dirapikan (Meluber → Rapi)</span>
+            <strong id="statCompacted" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Siswa Sudah Rapi</span>
+            <strong id="statUnchanged" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Halaman (Sebelum → Sesudah)</span>
+            <strong id="statPages" class="stat-value">0 → 0</strong>
+          </div>
+        </div>
+
+        <!-- Tabel Detail Siswa & File -->
+        <div class="table-wrap">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>File Sumber</th>
+                <th>Nama Siswa</th>
+                <th>NIS &amp; Kelas</th>
+                <th>Halaman</th>
+                <th>Keaslian Teks &amp; Font</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="resultTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Panel Preview Side-by-Side Sebelum vs Sesudah -->
+      <section id="previewSection" class="card preview-section hidden">
+        <div class="preview-header">
+          <div>
+            <h3 id="previewTitle">Preview Perbandingan Visual</h3>
+            <p class="muted">Kiri: PDF Asli (Sebelum) • Kanan: PDF Hasil Rapi (100% Vektor Ori)</p>
+          </div>
+          <button id="btnClosePreview" class="btn btn-sm btn-ghost">✕ Tutup Preview</button>
+        </div>
+        <div class="preview-columns">
+          <div class="preview-col">
+            <div class="preview-col-head badge-warn-bg">
+              <strong id="previewBeforeLabel">SEBELUM (3 Halaman)</strong>
+            </div>
+            <div id="previewBeforePages" class="preview-pages"></div>
+          </div>
+          <div class="preview-col">
+            <div class="preview-col-head badge-ok-bg">
+              <strong id="previewAfterLabel">SESUDAH (2 Halaman — Pas &amp; Rapi)</strong>
+            </div>
+            <div id="previewAfterPages" class="preview-pages"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW MODE 2: PRINT MASSAL LANGSUNG -->
+    <main id="printModeView" class="main-grid hidden">
+      <section class="card step-card step-active">
+        <div class="step-header">
+          <div class="step-title-group">
+            <span class="step-num">🖨️</span>
+            <div>
+              <h2>Print Massal Banyak File PDF Sekaligus (1 Klik)</h2>
+              <p class="muted">Upload puluhan file rapor (misal 01 s/d 32) yang sudah rapi → langsung cetak semuanya berurutan tanpa buka satu per satu.</p>
+            </div>
+          </div>
+          <span class="badge badge-indigo">Otomatis Urut 01 → 32</span>
+        </div>
+
+        <div id="printDropZone" class="dropzone">
+          <input type="file" id="inputPrintFiles" accept="application/pdf,.pdf" multiple hidden />
+          <input type="file" id="inputPrintFolder" webkitdirectory directory multiple hidden />
+          <div class="dropzone-icon">🖨️</div>
+          <h3>Tarik &amp; Lepas Semua File PDF yang Mau Dicetak</h3>
+          <p>File otomatis diurutkan sesuai nomor (`01_Rapor...` s/d `32_Rapor...`) dan digabung vektor tajam 100% ori untuk 1x klik Print.</p>
+          <div class="dropzone-buttons">
+            <button id="btnPickPrintFiles" type="button" class="btn btn-primary">
+              ➕ Pilih Banyak File PDF
+            </button>
+            <button id="btnPickPrintFolder" type="button" class="btn btn-outline">
+              📁 Pilih 1 Folder Rapor
+            </button>
+          </div>
+        </div>
+
+        <div id="printQueuePanel" class="queue-panel hidden">
+          <div class="queue-header">
+            <div>
+              <strong id="printQueueCountText">0 file PDF siap cetak</strong>
+              <span id="printQueueMeta" class="muted"></span>
+            </div>
+            <div class="queue-actions">
+              <button id="btnClearPrintQueue" type="button" class="btn btn-sm btn-ghost">Bersihkan</button>
+            </div>
+          </div>
+
+          <!-- Pengaturan Print Massal (termasuk Bolak-Balik Manual!) -->
+          <div class="print-options-bar">
+            <div class="print-opt-group">
+              <label for="selectPrintFilter"><strong>Mode Halaman Cetak:</strong></label>
+              <select id="selectPrintFilter" class="select-input">
+                <option value="all">Semua Halaman Berurutan (Printer Biasa / Duplex Otomatis)</option>
+                <option value="odd">Hanya Halaman Ganjil / Hal. 1 (Bolak-Balik Manual — Sisi Depan)</option>
+                <option value="even">Hanya Halaman Genap / Hal. 2 (Bolak-Balik Manual — Sisi Belakang)</option>
+              </select>
+            </div>
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="chkPrintReverse" />
+              <span>Balik Urutan Halaman (Reverse)</span>
+            </label>
+          </div>
+
+          <div class="print-action-row">
+            <button id="btnPrintAllNow" type="button" class="btn btn-indigo btn-lg">
+              🖨️ Print Semua Sekarang (1 Klik)
+            </button>
+            <button id="btnOpenPrintTab" type="button" class="btn btn-outline">
+              🔗 Buka PDF Gabungan di Tab Baru
+            </button>
+            <button id="btnDownloadPrintPdf" type="button" class="btn btn-success">
+              ⬇️ Download PDF Gabungan
+            </button>
+          </div>
+
+          <div id="printStatusNotice" class="save-notice hidden" style="margin-top: 14px; margin-bottom: 0;"></div>
+
+          <div id="printQueueList" class="queue-chips" style="margin-top: 14px;"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden iframe untuk memicu dialog Print native Windows/Edge/Chrome -->
+    <iframe id="hiddenPrintFrame" class="hidden-print-frame" title="Print Frame"></iframe>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "bot-rapikan-pdf",
+  "version": "1.0.0",
+  "description": "Alat Otomasi Merapikan Halaman PDF e-Rapor (Batch & 1 Kelas) 100% Ori Persis",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "cli": "node cli.mjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

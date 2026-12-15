@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Portable build outputs (regenerate via: node build_portable.mjs)
+PORTABLE_BOT_RAPIKAN_PDF/
+PORTABLE_BOT_RAPIKAN_PDF.zip
+
+# Student PDF data & local input/output folders (privacy)
+INPUT_PDF/
+HASIL_RAPI/
+*.pdf
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
